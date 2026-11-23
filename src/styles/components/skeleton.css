@@ -5,7 +5,7 @@
 .sk {
   display: block;
   border-radius: 8px;
-  background: linear-gradient(90deg, #e9ecee 0%, #f6f7f8 50%, #e9ecee 100%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, #ede8e1 0%, #f8f5f0 50%, #ede8e1 100%) 0 0 / 200% 100%;
   animation: sk-shimmer 1.4s linear infinite;
 }
 @keyframes sk-shimmer {
@@ -77,7 +77,7 @@
 /* Foto que todavía está bajando: brillo en su lugar hasta que llegue */
 .img-wait,
 img.img-wait {
-  background: linear-gradient(90deg, #eef0f2 0%, #f8f9fa 50%, #eef0f2 100%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, #f0ebe4 0%, #faf8f4 50%, #f0ebe4 100%) 0 0 / 200% 100%;
   animation: sk-shimmer 1.4s linear infinite;
 }
 .img-wait > img {

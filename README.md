@@ -58,7 +58,7 @@ admin/index.html              Panel de administración
 *.html                        Páginas legales
 404.html                      Página de error
 public/                       Logo, íconos, manifest e imagen para compartir
-brand/                        Logo en SVG y PNG para redes e impresión
+brand/                        Logo N&D en SVG y PNG (fondo claro, fondo oscuro, perfil de redes)
 supabase/schema.sql           Tablas, seguridad (RLS) y almacenamiento de fotos
 supabase/seed.sql             Catálogo inicial
 scripts/seo-plugin.mjs        Build: parciales HTML, íconos, canónica, JSON-LD,
@@ -80,6 +80,8 @@ src/
 | --- | --- |
 | Productos, precios, fotos, categorías | Panel `/admin/` (no requiere tocar código) |
 | Número de WhatsApp | `src/config.js` → `whatsapp` |
+| Colores (bronce y dorado del logo) | `src/styles/tokens.css` |
+| Logo | `public/logo.svg` (claro), `public/logo-oscuro.svg` (footer), `public/logo-mark.svg` (N&D) |
 | Horario de atención | `src/config.js` → `hours` y `openingHours` |
 | Reserva: % de adelanto, número y titular de Yape/Plin | `src/config.js` → `reservation` |
 | Dominio de la página | `src/config.js` → `SITE.url` |

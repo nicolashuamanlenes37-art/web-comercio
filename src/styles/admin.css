@@ -33,9 +33,9 @@ code {
   box-shadow: var(--shadow-card);
 }
 .auth__logo {
-  height: 36px;
+  height: 76px;
   width: auto;
-  align-self: flex-start;
+  align-self: center;
 }
 .auth__card h1 {
   font-size: var(--text-xl);

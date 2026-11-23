@@ -185,7 +185,7 @@
   font-weight: 600;
 }
 .reserve__split .reserve__deposit {
-  background: var(--color-accent);
+  background: var(--gradient-bronze);
   color: var(--color-accent-ink);
 }
 .reserve__split .reserve__deposit dt {

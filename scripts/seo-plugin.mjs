@@ -45,7 +45,8 @@ function socialTags(html, path) {
   const attr = (v) => escHtml(v.replace(/&amp;/g, '&'));
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1] ?? STORE.name;
   const description = html.match(/<meta name="description" content="(.*?)"/s)?.[1] ?? STORE.tagline;
-  const image = `${base()}/og-image.png`;
+  // ?v=… obliga a WhatsApp/Facebook a pedir la imagen nueva cuando cambia el diseño
+  const image = `${base()}/og-image.png?v=2`;
   return [
     '<meta property="og:type" content="website" />',
     '<meta property="og:locale" content="es_PE" />',

@@ -97,18 +97,14 @@
   text-align: center;
 }
 .wordmark {
-  font-size: clamp(44px, 12vw, 136px);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.07em;
-  color: var(--color-ink);
-  white-space: nowrap;
+  line-height: 0;
   opacity: 0;
   animation: fadeUp 0.9s var(--ease-out) 0.2s forwards;
 }
-.wordmark span {
-  color: var(--color-accent);
-  font-weight: 700;
+.wordmark img {
+  width: clamp(220px, 60vw, 300px);
+  height: auto;
+  margin-inline: auto;
 }
 .hero__tagline {
   margin-top: var(--space-4);
