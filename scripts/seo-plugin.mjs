@@ -45,8 +45,7 @@ function socialTags(html, path) {
   const attr = (v) => escHtml(v.replace(/&amp;/g, '&'));
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1] ?? STORE.name;
   const description = html.match(/<meta name="description" content="(.*?)"/s)?.[1] ?? STORE.tagline;
-  // ?v=… obliga a WhatsApp/Facebook a pedir la imagen nueva cuando cambia el diseño
-  const image = `${base()}/og-image.png?v=2`;
+  const image = base() + v('/og-image.png');
   return [
     '<meta property="og:type" content="website" />',
     '<meta property="og:locale" content="es_PE" />',
@@ -67,11 +66,20 @@ function socialTags(html, path) {
   ].join('\n    ');
 }
 
+/**
+ * Versión de la marca (logo e íconos). Navegadores, WhatsApp y Facebook guardan los
+ * íconos y la imagen para compartir por su dirección: al cambiar el logo, sube este número
+ * y todos piden los archivos nuevos.
+ */
+const BRAND_V = '2';
+const v = (path) => `${path}?v=${BRAND_V}`;
+
 const COMMON_HEAD = [
   '<meta name="theme-color" content="#ffffff" />',
-  '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />',
-  '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
-  '<link rel="manifest" href="/manifest.webmanifest" />',
+  `<link rel="icon" href="${v('/favicon.svg')}" type="image/svg+xml" />`,
+  `<link rel="icon" href="${v('/favicon-32.png')}" sizes="32x32" type="image/png" />`,
+  `<link rel="apple-touch-icon" href="${v('/apple-touch-icon.png')}" />`,
+  `<link rel="manifest" href="${v('/manifest.webmanifest')}" />`,
 ];
 
 /** Reemplaza <!-- include:nombre --> o <!-- include:nombre x4 --> (repetido) por src/partials/nombre.html */
@@ -91,7 +99,7 @@ function jsonLd() {
     name: STORE.name,
     description: STORE.tagline,
     url: `${base()}/`,
-    logo: `${base()}/icon-512.png`,
+    logo: base() + v('/icon-512.png'),
     image: `${base()}/og-image.png`,
     telephone: `+${STORE.whatsapp}`,
     address: { '@type': 'PostalAddress', addressLocality: STORE.city.split(',')[0], addressCountry: 'PE' },
@@ -192,9 +200,9 @@ export function seoPlugin() {
             background_color: '#ffffff',
             theme_color: '#ffffff',
             icons: [
-              { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-              { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-              { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+              { src: v('/icon-192.png'), sizes: '192x192', type: 'image/png' },
+              { src: v('/icon-512.png'), sizes: '512x512', type: 'image/png' },
+              { src: v('/icon-maskable-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
             ],
           },
           null,
