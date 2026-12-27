@@ -63,7 +63,7 @@ supabase/schema.sql           Tablas, seguridad (RLS) y almacenamiento de fotos
 supabase/seed.sql             Catálogo inicial
 scripts/seo-plugin.mjs        Build: parciales HTML, íconos, canónica, JSON-LD,
                               sitemap.xml, robots.txt y _headers (seguridad y caché)
-.github/workflows/keep-alive.yml  Mantiene activa la base gratuita de Supabase
+cloudflare/keep-alive/worker.js  Mantiene activa la base gratuita de Supabase
 src/
   config.js                   Nombre, WhatsApp y datos legales de la tienda
   data/                       Carga del catálogo (Supabase o local)
@@ -150,13 +150,13 @@ el adelanto, el saldo a pagar al recibir y el N.° de operación, con la captura
 
 ## 7. Base de datos siempre activa (plan gratuito)
 
-Supabase pausa los proyectos gratuitos después de 7 días sin actividad. El archivo
-`.github/workflows/keep-alive.yml` hace una consulta mínima cada 2 días desde GitHub Actions
-para que nunca se pause. No necesita configuración: funciona solo al estar en GitHub.
+Supabase pausa los proyectos gratuitos con poca actividad en 7 días. Una consulta cada 2 días no
+alcanzó (se pausó en diciembre de 2026), así que un Worker de Cloudflare consulta la base cada hora.
 
-- Para comprobarlo: GitHub → **Actions → Keep alive Supabase**. Se puede correr a mano con **Run workflow**.
-- Si el repositorio es **público**, GitHub apaga las tareas programadas tras 60 días sin commits
-  (avisa por correo). Basta con volver a activarla en Actions o hacer cualquier commit.
+- Código: `cloudflare/keep-alive/worker.js`. Cron Trigger: `17 * * * *`. Se pega a mano en Cloudflare
+  (**Workers & Pages → supabase-keep-alive**); un `git push` no lo actualiza.
+- Para comprobarlo: abrir la dirección del Worker; debe decir “Supabase activo”.
+- El keep-alive de GitHub Actions quedó sin horario; solo corre a mano.
 - Espacio del plan gratuito: 500 MB de base de datos y 1 GB de fotos. Cada foto subida desde el
   panel se convierte a WebP de 1000×1000 (unos 20–80 KB), así que alcanza para miles de productos.
 

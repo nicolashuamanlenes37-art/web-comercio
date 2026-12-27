@@ -3,6 +3,7 @@ import '../styles/admin.css';
 import { $, $$ } from '../lib/dom.js';
 import { supabase } from '../lib/supabase.js';
 import { initSheet, toast, showError, busy } from './ui.js';
+import { initHelp } from './help.js';
 import { initImageLoading } from '../lib/img-loading.js';
 import { fetchProducts, renderProducts, renderCategoryFilter, initProducts } from './products.js';
 import { fetchCategories, renderCategories, initCategories } from './categories.js';
@@ -107,10 +108,14 @@ function initAuth() {
     busy(btn, false);
     if (error) {
       err.textContent = /invalid/i.test(error.message)
-        ? 'Correo o contraseña incorrectos.'
-        : 'No se pudo entrar. Intenta otra vez.';
+        ? 'El correo o la contraseña no coinciden. Revisa mayúsculas y prueba otra vez.'
+        : 'No se pudo entrar. Revisa tu internet y prueba otra vez.';
       err.hidden = false;
     }
+  });
+
+  $('#showPassword').addEventListener('change', (e) => {
+    $('#loginForm [name="password"]').type = e.target.checked ? 'text' : 'password';
   });
 
   $('#forgotBtn').addEventListener('click', async () => {
@@ -122,7 +127,7 @@ function initAuth() {
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin/` });
     if (error) return showError(error, 'No se pudo enviar el correo.');
-    toast('Te enviamos un correo para cambiar la contraseña.');
+    toast('Listo. Abre tu correo y toca el enlace para cambiar la contraseña.');
   });
 
   $('#recoveryForm').addEventListener('submit', async (e) => {
@@ -176,5 +181,6 @@ if (!supabase) {
   initProducts();
   initCategories();
   initComplaints();
+  initHelp();
   initAuth();
 }

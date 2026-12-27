@@ -1,13 +1,10 @@
-# Mantiene despierta la base de datos gratuita de Supabase.
-# Supabase pausa los proyectos gratis tras 7 días sin actividad; esto hace
-# una consulta mínima cada 2 días para que nunca llegue a pausarse.
+# DESACTIVADO: ya no corre solo. Lo reemplaza el Worker de Cloudflare
+# (cloudflare/keep-alive/worker.js), que consulta la base cada hora.
 #
-# Se puede ejecutar a mano en GitHub → Actions → "Keep alive Supabase" → Run workflow.
+# Solo se puede ejecutar a mano en GitHub → Actions → "Keep alive Supabase" → Run workflow.
 name: Keep alive Supabase
 
 on:
-  schedule:
-    - cron: '17 14 */2 * *' # cada 2 días, 9:17 a. m. hora de Lima
   workflow_dispatch:
 
 permissions: {}

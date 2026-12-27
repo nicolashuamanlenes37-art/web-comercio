@@ -2,8 +2,9 @@
  * Panel deslizable (.drawer): el pedido en la tienda y los formularios del admin.
  * Se encarga de abrir/cerrar con animación, bloquear el scroll, dejar inactivo
  * el resto de la página, mover el foco y devolverlo al cerrar.
+ * `beforeClose`: si devuelve false, la X, el fondo y Escape no cierran el panel.
  */
-export function createDrawer(el, { onClose } = {}) {
+export function createDrawer(el, { onClose, beforeClose } = {}) {
   const panel = el.querySelector('.drawer__panel');
   let opened = false;
   let lastFocus = null;
@@ -52,8 +53,9 @@ export function createDrawer(el, { onClose } = {}) {
     onClose?.();
   }
 
-  el.addEventListener('click', (e) => e.target.closest('[data-close]') && close());
-  addEventListener('keydown', (e) => e.key === 'Escape' && opened && close());
+  const userClose = () => beforeClose?.() !== false && close();
+  el.addEventListener('click', (e) => e.target.closest('[data-close]') && userClose());
+  addEventListener('keydown', (e) => e.key === 'Escape' && opened && userClose());
 
   return { open, close, isOpen: () => opened };
 }
