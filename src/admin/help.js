@@ -22,6 +22,17 @@ const GUIDES = [
     'Si viene de un iPhone, puede ser HEIC, un tipo de foto que la laptop no abre.',
     'Súbela desde el celular. O envíatela por WhatsApp, descárgala en la laptop y usa esa.',
   ]],
+  ['Olvidé mi contraseña', [
+    'En la pantalla para entrar, escribe tu correo.',
+    'Toca <b>Olvidé mi contraseña</b>.',
+    'Abre el correo que te llega (mira también en Spam) y toca el enlace.',
+    'Escribe tu contraseña nueva y guárdala en un lugar seguro.',
+  ]],
+  ['La tienda no muestra los productos', [
+    'Revisa que tengas internet y recarga la página.',
+    'Si sigue igual, entra a <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a> con la cuenta de la tienda y abre <b>accesorios-nyd</b>.',
+    'Si dice que está en pausa (<b>Paused</b>), toca el botón <b>Resume</b> o <b>Restore</b> y espera unos minutos. Tus productos no se borran.',
+  ]],
 ];
 
 export function initHelp() {
