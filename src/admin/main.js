@@ -118,18 +118,6 @@ function initAuth() {
     $('#loginForm [name="password"]').type = e.target.checked ? 'text' : 'password';
   });
 
-  $('#forgotBtn').addEventListener('click', async () => {
-    const email = $('#loginForm [name="email"]').value.trim();
-    if (!email) {
-      $('#loginError').textContent = 'Escribe tu correo y vuelve a tocar “Olvidé mi contraseña”.';
-      $('#loginError').hidden = false;
-      return;
-    }
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin/` });
-    if (error) return showError(error, 'No se pudo enviar el correo.');
-    toast('Listo. Abre tu correo y toca el enlace para cambiar la contraseña.');
-  });
-
   $('#recoveryForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const password = String(new FormData(e.target).get('password'));
